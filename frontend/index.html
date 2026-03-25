@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Accident Detection | Smart City AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+          </svg>
+        </div>
+        <span>Accident<span class="accent">Detect</span></span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Video</span>
+        </a>
+        <a href="#" class="nav-item" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-view="police">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Police View</span>
+        </a>
+        <a href="#" class="nav-item" data-view="hospital">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Hospital View</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-badge">
+          <span class="status-dot"></span> System Online
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Upload View -->
+      <section id="view-upload" class="view active">
+        <header class="view-header">
+          <h1>Video Analysis</h1>
+          <p>Upload CCTV footage to detect road accidents. AI analyzes vehicles, motion, and collision patterns.</p>
+        </header>
+        <div class="location-panel">
+          <div class="location-panel-head">
+            <h3>Camera Location Source</h3>
+            <button type="button" id="refreshLocationBtn" class="btn-secondary">Use My Laptop Location</button>
+          </div>
+          <p id="locationStatus" class="location-status">No locked location yet. Click "Use My Laptop Location".</p>
+          <p id="locationCoords" class="location-coords hidden"></p>
+        </div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="videoInput" accept="video/*" hidden>
+          <div class="upload-content">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>Drop video here or click to upload</h3>
+            <p>MP4, AVI, MOV, MKV, WebM • Max 500MB</p>
+          </div>
+        </div>
+        <div id="progressContainer" class="progress-container hidden">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-text" id="progressText">Analyzing video...</p>
+        </div>
+        <div id="resultContainer" class="result-container hidden"></div>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view">
+        <header class="view-header">
+          <h1>Incident Dashboard</h1>
+          <p>Overview of all detected incidents and system activity.</p>
+        </header>
+        <div class="dashboard-grid" id="dashboardContent">
+          <div class="empty-state">
+            <p>No incidents yet. Upload a video to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Police View -->
+      <section id="view-police" class="view">
+        <header class="view-header">
+          <h1>Police Control Center</h1>
+          <p>Real-time accident alerts with location and severity. [Hackathon Demo Mode]</p>
+        </header>
+        <div class="alert-panel" id="policeAlerts">
+          <div class="empty-state">
+            <p>No accident alerts received. Alerts appear here when accidents are detected.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hospital View -->
+      <section id="view-hospital" class="view">
+        <header class="view-header">
+          <h1>Emergency Response Center</h1>
+          <p>Ambulance dispatch alerts with incident details. [Hackathon Demo Mode]</p>
+        </header>
+        <div class="alert-panel" id="hospitalAlerts">
+          <div class="empty-state">
+            <p>No emergency alerts received. Alerts appear here when accidents are detected.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

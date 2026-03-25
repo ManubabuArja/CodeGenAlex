@@ -1,0 +1,39 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Project runtime (keep folder structure only)
+/uploads/*
+!/uploads/.gitkeep
+/output/*
+!/output/.gitkeep
+
+# Large archives (exceed GitHub limits or unnecessary)
+archive.zip
+archive/
+*.zip
+
+# Models cache (optional — YOLO downloads on first run)
+# Uncomment if you do not want to track downloaded weights:
+# *.pt
+
+# Cursor
+.cursor/

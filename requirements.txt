@@ -1,0 +1,16 @@
+# Real-Time Accident Detection - Dependencies
+# Python 3.8+
+
+# Web Framework
+flask==3.0.0
+flask-cors==4.0.0
+
+# Computer Vision & ML
+ultralytics==8.1.0
+opencv-python==4.9.0.80
+numpy==1.26.4
+Pillow==10.2.0
+
+# Utilities
+python-dotenv==1.0.0
+werkzeug==3.0.1
